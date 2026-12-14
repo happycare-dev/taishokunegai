@@ -1,0 +1,48 @@
+# P｜退職願｜iPad in file InformationBoard (dev.happycare.host)
+# PROPOSED — new script
+
+# ##################################
+#    概要　　　　：iPad 退職願 PDF（PSOS）を取得し iOS で開く
+#    引数　　　　：
+#    戻り値　　　："OK" または失敗文字列
+#    トリガ　　　：P｜退職願（isiOS 分岐）
+#    作成日　　　：20261214 PROPOSED
+# ##################################
+# 
+Set Variable [ $開始レイアウト ; Value: Get ( LayoutNumber ) ] 
+Allow User Abort [ Off ]
+Set Error Capture [ On ]
+# 
+Set Variable [ $param ; Value: JSONSetElement ( "" ;
+	[ "accountName" ; Get ( AccountName ) ; JSONString ] ;
+	[ "employeeId" ; 入社登録_EmployeeM::ID ; JSONString ] ;
+	[ "resignDate" ; GetAsText ( IF::g_Date_1 ) ; JSONString ]
+) ] 
+# 
+Perform Script on Server [ Specified: From list ; “P｜退職願｜PDF作成” ; Parameter: $param ; Wait for completion: On ] 
+# 
+If [ Get ( ScriptResult ) ≠ "OK" ] 
+	Show Custom Dialog [ Title: "" ; Message: "PDFの作成に失敗しました" ; Default Button: “OK”, Commit: “Yes” ] 
+	Go to Layout [ $開始レイアウト ; Animation: None ] 
+	Exit Script [ Text Result: Get ( ScriptResult ) ] 
+End If
+# 
+Freeze Window
+Enter Find Mode [ Pause: Off ]
+Go to Layout [ “IF” (IF) ; Animation: None ] 
+Set Field [ IF::ユーザアカウント ; Get ( AccountName ) ] 
+Perform Find [ ]
+# 
+If [ Get ( FoundCount ) ≠ 1 or IsEmpty ( IF::g_TempPDF ) ] 
+	Show Custom Dialog [ Title: "" ; Message: "PDFの作成に失敗しました" ; Default Button: “OK”, Commit: “Yes” ] 
+	Go to Layout [ $開始レイアウト ; Animation: None ] 
+	Exit Script [ Text Result: "IF or PDF missing" ] 
+End If
+# 
+Set Variable [ $pdfPath ; Value: Get ( TemporaryPath ) & "taishoku_" & Filter ( Get ( AccountName ) ; "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-" ) & ".pdf" ] 
+Export Field Contents [ IF::g_TempPDF ; “$pdfPath” ; Automatically open file ; Create folders: Off ] 
+Set Field [ IF::g_TempPDF ; "" ] 
+Commit Records/Requests [ With dialog: Off ] 
+Go to Layout [ $開始レイアウト ; Animation: None ] 
+# 
+Exit Script [ Text Result: "OK" ] 

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fmxmlsnippet type="FMObjectList">
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>PROPOSED — P｜退職願｜iPad. PSOS via P｜退職願｜PDF作成; export IF::g_TempPDF to temp PDF and open. Returns "OK" or error text.</Text>
+ </Step>
+ <Step enable="True" id="141" name="Set Variable">
+ <DisableStepCollapsed state="False"/>
+ <Value>
+ <Calculation><![CDATA[Get ( LayoutNumber )]]></Calculation>
+ </Value>
+ <Repetition>
+ <Calculation><![CDATA[1]]></Calculation>
+ </Repetition>
+ <Name>$開始レイアウト</Name>
+ </Step>
+ <Step enable="True" id="85" name="Allow User Abort">
+ <Set state="False"/>
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="86" name="Set Error Capture">
+ <Set state="True"/>
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="141" name="Set Variable">
+ <DisableStepCollapsed state="False"/>
+ <Value>
+ <Calculation><![CDATA[JSONSetElement ( "" ;
+	[ "accountName" ; Get ( AccountName ) ; JSONString ] ;
+	[ "employeeId" ; 入社登録_EmployeeM::ID ; JSONString ] ;
+	[ "resignDate" ; GetAsText ( IF::g_Date_1 ) ; JSONString ]
+)]]></Calculation>
+ </Value>
+ <Repetition>
+ <Calculation><![CDATA[1]]></Calculation>
+ </Repetition>
+ <Name>$param</Name>
+ </Step>
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>HUMAN INSERT: Perform Script on Server [ Specified: From list ; "P｜退職願｜PDF作成" ; Parameter: $param ; Wait for completion: On ]. No verified fmxmlsnippet.</Text>
+ </Step>
+ <Step enable="True" id="68" name="If">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Calculation><![CDATA[Get ( ScriptResult ) ≠ "OK"]]></Calculation>
+ </Step>
+ <Step enable="True" id="87" name="Show Custom Dialog">
+ <DisableStepCollapsed state="False"/>
+ <Title>
+ <Calculation><![CDATA[""]]></Calculation>
+ </Title>
+ <Message>
+ <Calculation><![CDATA["PDFの作成に失敗しました"]]></Calculation>
+ </Message>
+ <Buttons>
+ <Button CommitState="True">
+ <Calculation><![CDATA["OK"]]></Calculation>
+ </Button>
+ <Button CommitState="False"/>
+ <Button CommitState="False"/>
+ </Buttons>
+ </Step>
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>HUMAN INSERT: Go to Layout [ $開始レイアウト ; Animation: None ]. LayoutNumberByCalc not found in local fmxmlsnippet corpus; only LayoutNameByCalc is evidenced.</Text>
+ </Step>
+ <Step enable="True" id="103" name="Exit Script">
+ <DisableStepCollapsed state="False"/>
+ <Calculation><![CDATA[Get ( ScriptResult )]]></Calculation>
+ </Step>
+ <Step enable="True" id="70" name="End If">
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="79" name="Freeze Window">
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="22" name="Enter Find Mode">
+ <DisableStepCollapsed state="False"/>
+ <Pause state="False"/>
+ <Restore state="False"/>
+ </Step>
+ <Step enable="True" id="6" name="Go to Layout">
+ <DisableStepCollapsed state="False"/>
+ <LayoutDestination value="SelectedLayout"/>
+ <Layout id="2" name="IF"/>
+ </Step>
+ <Step enable="True" id="76" name="Set Field">
+ <DisableStepCollapsed state="False"/>
+ <Calculation><![CDATA[Get ( AccountName )]]></Calculation>
+ <Field table="IF" id="116" name="ユーザアカウント"/>
+ </Step>
+ <Step enable="True" id="28" name="Perform Find">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ </Step>
+ <Step enable="True" id="68" name="If">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Calculation><![CDATA[Get ( FoundCount ) ≠ 1 or IsEmpty ( IF::g_TempPDF )]]></Calculation>
+ </Step>
+ <Step enable="True" id="87" name="Show Custom Dialog">
+ <DisableStepCollapsed state="False"/>
+ <Title>
+ <Calculation><![CDATA[""]]></Calculation>
+ </Title>
+ <Message>
+ <Calculation><![CDATA["PDFの作成に失敗しました"]]></Calculation>
+ </Message>
+ <Buttons>
+ <Button CommitState="True">
+ <Calculation><![CDATA["OK"]]></Calculation>
+ </Button>
+ <Button CommitState="False"/>
+ <Button CommitState="False"/>
+ </Buttons>
+ </Step>
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>HUMAN INSERT: Go to Layout [ $開始レイアウト ; Animation: None ]. Same as above.</Text>
+ </Step>
+ <Step enable="True" id="103" name="Exit Script">
+ <DisableStepCollapsed state="False"/>
+ <Calculation><![CDATA["IF or PDF missing"]]></Calculation>
+ </Step>
+ <Step enable="True" id="70" name="End If">
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="141" name="Set Variable">
+ <DisableStepCollapsed state="False"/>
+ <Value>
+ <Calculation><![CDATA[Get ( TemporaryPath ) & "taishoku_" & Filter ( Get ( AccountName ) ; "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-" ) & ".pdf"]]></Calculation>
+ </Value>
+ <Repetition>
+ <Calculation><![CDATA[1]]></Calculation>
+ </Repetition>
+ <Name>$pdfPath</Name>
+ </Step>
+ <Step enable="True" id="132" name="Export Field Contents">
+ <CreateDirectories state="False"/>
+ <AutoOpen state="True"/>
+ <CreateEmail state="False"/>
+ <UniversalPathList>$pdfPath</UniversalPathList>
+ <Field table="IF" id="153" name="g_TempPDF"/>
+ </Step>
+ <Step enable="True" id="76" name="Set Field">
+ <DisableStepCollapsed state="False"/>
+ <Calculation><![CDATA[""]]></Calculation>
+ <Field table="IF" id="153" name="g_TempPDF"/>
+ </Step>
+ <Step enable="True" id="75" name="Commit Records/Requests">
+ <NoInteract state="True"/>
+ <Option state="False"/>
+ <ESSForceCommit state="False"/>
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>HUMAN INSERT: Go to Layout [ $開始レイアウト ; Animation: None ]. Same as above.</Text>
+ </Step>
+ <Step enable="True" id="103" name="Exit Script">
+ <DisableStepCollapsed state="False"/>
+ <Calculation><![CDATA["OK"]]></Calculation>
+ </Step>
+</fmxmlsnippet>

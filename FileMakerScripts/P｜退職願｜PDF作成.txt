@@ -1,0 +1,55 @@
+# P｜退職願｜PDF作成 in file InformationBoard (dev.happycare.host)
+# PROPOSED — new server script
+
+# ##################################
+#    概要　　　　：サーバで退職願 PDF を生成し IF::g_TempPDF へ格納
+#    引数　　　　：JSON（accountName, employeeId, resignDate）
+#    戻り値　　　："OK" またはエラー文字列
+#    作成日　　　：20261214 PROPOSED
+# ##################################
+# 
+Allow User Abort [ Off ]
+Set Error Capture [ On ]
+# 
+Set Variable [ $accountName ; Value: JSONGetElement ( Get ( ScriptParameter ) ; "accountName" ) ] 
+Set Variable [ $employeeId ; Value: JSONGetElement ( Get ( ScriptParameter ) ; "employeeId" ) ] 
+Set Variable [ $resignDate ; Value: JSONGetElement ( Get ( ScriptParameter ) ; "resignDate" ) ] 
+# 
+If [ IsEmpty ( $accountName ) or IsEmpty ( $employeeId ) or IsEmpty ( $resignDate ) ] 
+	Exit Script [ Text Result: "Invalid parameter" ] 
+End If
+# 
+Enter Find Mode [ Pause: Off ]
+Go to Layout [ “IF” (IF) ; Animation: None ] 
+Set Field [ IF::ユーザアカウント ; $accountName ] 
+Perform Find [ ]
+If [ Get ( FoundCount ) ≠ 1 ] 
+	Exit Script [ Text Result: "IF record not found" ] 
+End If
+Set Field [ IF::g_Date_1 ; GetAsDate ( $resignDate ) ] 
+Set Field [ IF::g_TempPDF ; "" ] 
+Commit Records/Requests [ With dialog: Off ] 
+# 
+Enter Find Mode [ Pause: Off ]
+Go to Layout [ “P｜退職願” (入社登録_EmployeeM) ; Animation: None ] 
+Set Field [ 入社登録_EmployeeM::ID ; $employeeId ] 
+Perform Find [ ]
+If [ Get ( FoundCount ) ≠ 1 ] 
+	Exit Script [ Text Result: "Employee not found" ] 
+End If
+# 
+Save Records as PDF [ Save to: Target ; Target: $pdf ; Current record ; With dialog: Off ] 
+If [ Get ( LastError ) ≠ 0 or IsEmpty ( $pdf ) ] 
+	Exit Script [ Text Result: "Save Records as PDF failed (" & Get ( LastError ) & ")" ] 
+End If
+# 
+Enter Find Mode [ Pause: Off ]
+Go to Layout [ “IF” (IF) ; Animation: None ] 
+Set Field [ IF::ユーザアカウント ; $accountName ] 
+Perform Find [ ]
+If [ Get ( FoundCount ) ≠ 1 ] 
+	Exit Script [ Text Result: "IF record lost" ] 
+End If
+Set Field [ IF::g_TempPDF ; $pdf ] 
+Commit Records/Requests [ With dialog: Off ] 
+Exit Script [ Text Result: "OK" ] 

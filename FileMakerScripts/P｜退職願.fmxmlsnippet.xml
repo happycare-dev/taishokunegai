@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fmxmlsnippet type="FMObjectList">
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>PROPOSED — P｜退職願. iOS → P｜退職願｜iPad; desktop → print window. Paste into empty script; fix unknown script/layout after paste.</Text>
+ </Step>
+ <Step enable="True" id="75" name="Commit Records/Requests">
+ <NoInteract state="True"/>
+ <Option state="False"/>
+ <ESSForceCommit state="False"/>
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="85" name="Allow User Abort">
+ <Set state="False"/>
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="79" name="Freeze Window">
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="68" name="If">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Calculation><![CDATA[isiOS]]></Calculation>
+ </Step>
+ <Step enable="True" id="1" name="Perform Script">
+ <DisableStepCollapsed state="False"/>
+ <Calculation><![CDATA[""]]></Calculation>
+ <Script name="P｜退職願｜iPad"/>
+ </Step>
+ <Step enable="True" id="69" name="Else">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ </Step>
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>HUMAN INSERT: New Window [ Style: Floating Document ; Name: "退職願を印刷" ; Using layout: &lt;Current Layout&gt; ; Close: Yes ; Minimize: No ; Maximize: No ; Resize: No ; Menu Bar: No ; Dim parent window: No ; Toolbars: No ]. No verified fmxmlsnippet for Floating Document + current layout.</Text>
+ </Step>
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>HUMAN INSERT: Go to Related Record [ Show only related records ; From table: "入社登録_EmployeeM" ; Using layout: "P｜退職願" (入社登録_EmployeeM) ]. No verified fmxmlsnippet.</Text>
+ </Step>
+ <Step enable="True" id="89" name="# (comment)">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Text>HUMAN INSERT: Print Setup [ Restore ; With dialog: Off ]. No verified fmxmlsnippet.</Text>
+ </Step>
+ <Step enable="True" id="31" name="Adjust Window">
+ <DisableStepCollapsed state="False"/>
+ <WindowState value="ResizeToFit"/>
+ </Step>
+ <Step enable="True" id="1" name="Perform Script">
+ <DisableStepCollapsed state="False"/>
+ <Calculation><![CDATA[""]]></Calculation>
+ <Script name="設定｜プリンタ指定 ｜たて"/>
+ </Step>
+ <Step enable="True" id="55" name="Enter Browse Mode">
+ <DisableStepCollapsed state="False"/>
+ <Pause state="False"/>
+ </Step>
+ <Step enable="True" id="121" name="Close Window">
+ <DisableStepCollapsed state="False"/>
+ <LimitToWindowsOfCurrentFile state="True"/>
+ <Window value="Current"/>
+ </Step>
+ <Step enable="True" id="70" name="End If">
+ <DisableStepCollapsed state="False"/>
+ </Step>
+ <Step enable="True" id="68" name="If">
+ <DisableStepCollapsed state="False"/>
+ <Restore state="False"/>
+ <Calculation><![CDATA[not isiOS or Get ( ScriptResult ) = "OK"]]></Calculation>
+ </Step>
+ <Step enable="True" id="145" name="Go to Object">
+ <DisableStepCollapsed state="False"/>
+ <ObjectName>
+ <Calculation><![CDATA["退職日まで"]]></Calculation>
+ </ObjectName>
+ <Repetition>
+ <Calculation><![CDATA[1]]></Calculation>
+ </Repetition>
+ </Step>
+ <Step enable="True" id="70" name="End If">
+ <DisableStepCollapsed state="False"/>
+ </Step>
+</fmxmlsnippet>
